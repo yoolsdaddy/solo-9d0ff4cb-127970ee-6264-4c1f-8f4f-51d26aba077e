@@ -1,0 +1,11 @@
+# 多阶段构建产物与本地虚拟环境不入库
+.git
+.gitignore
+.venv
+.cache
+.tmp
+build
+**/__pycache__
+**/*.pyc
+tests
+README.md

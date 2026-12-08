@@ -1,0 +1,19 @@
+services:
+  plating-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: plating-calc:latest
+    container_name: plating-calc
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status==200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    # 内存上限留足余量：8192 格求解器实测峰值 RSS < 5 MiB
+    mem_limit: 256m
+    cpus: "1.0"
